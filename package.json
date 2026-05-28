@@ -1,0 +1,12 @@
+{
+  "name": "adf-pyspark-quiz-app",
+  "version": "1.0.0",
+  "description": "ADF and PySpark quiz app with repository-backed submission storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

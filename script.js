@@ -234,19 +234,37 @@ function downloadCsv(studentName, studentEmail, answers) {
   URL.revokeObjectURL(url);
 }
 
-function submitAssessment(forceExpired = false) {
+async function submitAssessment(forceExpired = false) {
   const studentName = document.getElementById('student-name').value.trim();
   const studentEmail = document.getElementById('student-email').value.trim();
   const answers = collectAnswers();
   const correctCount = answers.filter((item) => item.correct).length;
   const totalQuestions = answers.length;
 
-  document.getElementById('quiz-card').classList.add('hidden');
-  document.getElementById('result-card').classList.remove('hidden');
+  try {
+    const response = await fetch('/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ studentName, studentEmail, answers })
+    });
 
-  document.getElementById('result-text').textContent = `${studentName || 'Student'} (${studentEmail}) completed ${totalQuestions} questions with ${correctCount} correct answers.${forceExpired ? ' Time expired.' : ' Submission saved.'}`;
+    const result = await response.json();
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || 'Submission failed');
+    }
 
-  downloadCsv(studentName, studentEmail, answers);
+    document.getElementById('quiz-card').classList.add('hidden');
+    document.getElementById('result-card').classList.remove('hidden');
+
+    document.getElementById('result-text').textContent = `${studentName || 'Student'} (${studentEmail}) completed ${totalQuestions} questions with ${correctCount} correct answers.${forceExpired ? ' Time expired.' : ' Submission saved to submissions.csv in the repo.'}`;
+
+    downloadCsv(studentName, studentEmail, answers);
+  } catch (error) {
+    document.getElementById('result-text').textContent = `Submission could not be saved automatically: ${error.message}. Please download the CSV manually.`;
+    document.getElementById('quiz-card').classList.add('hidden');
+    document.getElementById('result-card').classList.remove('hidden');
+    downloadCsv(studentName, studentEmail, answers);
+  }
 }
 
 function resetAssessment() {
