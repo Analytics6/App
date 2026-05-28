@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADF & PySpark Student Assessment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <p class="eyebrow">GitHub Pages Ready</p>
+        <h1>ADF & PySpark Student Assessment</h1>
+        <p class="intro-copy">
+          Capture student details, run a timed quiz with randomized ADF and PySpark questions,
+          and export their responses as a CSV file for review.
+        </p>
+      </section>
+
+      <section class="panel-card" id="student-card">
+        <h2>Student Details</h2>
+        <form id="student-form" class="student-form">
+          <label>
+            Student Name
+            <input id="student-name" type="text" placeholder="Enter full name" required />
+          </label>
+          <label>
+            Email ID
+            <input id="student-email" type="email" placeholder="student@example.com" required />
+          </label>
+          <button type="submit" class="primary-btn">Start Assessment</button>
+        </form>
+      </section>
+
+      <section class="panel-card hidden" id="quiz-card">
+        <div class="quiz-head">
+          <div>
+            <p class="eyebrow">Live Test</p>
+            <h2>Answer the questions</h2>
+            <p id="quiz-meta" class="muted-text"></p>
+          </div>
+          <div class="timer-box" aria-live="polite">
+            <span>Time left</span>
+            <strong id="timer">25:00</strong>
+          </div>
+        </div>
+
+        <div id="question-list" class="question-list"></div>
+
+        <div class="actions-row">
+          <button id="submit-btn" class="primary-btn" type="button">Submit Answers</button>
+          <button id="reset-btn" class="ghost-btn" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="panel-card hidden" id="result-card">
+        <h2>Assessment Summary</h2>
+        <p id="result-text" class="result-text"></p>
+        <button id="download-btn" class="primary-btn" type="button">Download CSV</button>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
